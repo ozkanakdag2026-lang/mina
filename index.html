@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <style>
+ body { font-family: Arial, sans-serif; text-align: center; margin-top: 20%; background-color: #ffe6f2; }
+ h1 { color: #ff3399; }
+ button { font-size: 20px; padding: 15px 30px; margin: 20px; border: none; border-radius: 10px; cursor: pointer; transition: 0.2s; }
+ #evet { background-color: #ff66b2; color: white; }
+ #hayır { background-color: #d3d3d3; color: black; position: absolute; }
+ </style>
+</head>
+<body>
+ <h1>Beni seviyor musun Mina?</h1>
+ <button id="evet" onclick="buyut()">Evet</button>
+ <button id="hayır" onmouseover="kac()">Hayır</button>
+
+ <script>
+ let evetBtn = document.getElementById('evet');
+ let hayırBtn = document.getElementById('hayır');
+ let scale = 1;
+
+ function buyut() {
+ scale += 0.2;
+ evetBtn.style.transform = `scale(${scale})`;
+ }
+
+ function kac() {
+ let x = Math.random() * (window.innerWidth - 100);
+ let y = Math.random() * (window.innerHeight - 100);
+ hayırBtn.style.left = x + 'px';
+ hayırBtn.style.top = y + 'px';
+ }
+ </script>
+</body>
+</html>
